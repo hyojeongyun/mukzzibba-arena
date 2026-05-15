@@ -1,14 +1,14 @@
 :root {
-  /* Very bright sandstone — sunlit arena floor */
-  --bg: #c4a374;
-  --stone-deep: #b08a5a;
+  /* Light cream paper bg (sun-bleached) */
+  --bg: #f0e8d2;
+  --stone-deep: #d4c4a0;
 
-  /* Very bright aged parchment (cream) */
-  --parchment-1: #faecc4;
-  --parchment-2: #f0dba8;
+  /* Brighter aged parchment for panels */
+  --parchment-1: #fae6b4;
+  --parchment-2: #f0d8a0;
   --parchment-3: #e0c688;
   --parchment-4: #c8a868;
-  --parchment-burn: #8a6a30;
+  --parchment-burn: #8a6a2a;
 
   /* Ink */
   --ink: #2a1808;
@@ -21,9 +21,9 @@
   --ink-gold: #8a6a25;
 
   /* Bright accents */
-  --gold: #d4a83a;
-  --gold-bright: #f0c860;
-  --bronze: #8b6a3a;
+  --gold: #f5c020;
+  --gold-bright: #ffe055;
+  --bronze: #c89020;
 
   /* Spartan red */
   --spartan: #b01515;
@@ -35,21 +35,32 @@
   --text-cream: #f5e8cc;
   --text-cream-dim: #c5a878;
 
-  /* Parchment background — lighter, less burned */
+  /* Parchment background — bright, soft aging */
   --parchment-bg:
     url("https://www.transparenttextures.com/patterns/old-mathematics.png"),
-    radial-gradient(ellipse 45% 45% at 0% 0%, rgba(122, 88, 40, 0.28), transparent 55%),
-    radial-gradient(ellipse 45% 45% at 100% 0%, rgba(122, 88, 40, 0.22), transparent 55%),
-    radial-gradient(ellipse 45% 45% at 0% 100%, rgba(122, 88, 40, 0.26), transparent 55%),
-    radial-gradient(ellipse 45% 45% at 100% 100%, rgba(122, 88, 40, 0.24), transparent 55%),
-    radial-gradient(circle 12% at 24% 30%, rgba(160, 110, 50, 0.16), transparent 70%),
-    radial-gradient(circle 10% at 72% 18%, rgba(160, 110, 50, 0.14), transparent 70%),
-    radial-gradient(circle 14% at 58% 78%, rgba(160, 110, 50, 0.18), transparent 70%),
-    radial-gradient(circle 11% at 14% 70%, rgba(160, 110, 50, 0.14), transparent 70%),
-    radial-gradient(circle 9% at 88% 55%, rgba(160, 110, 50, 0.12), transparent 70%),
-    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='320' height='320'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='3' stitchTiles='stitch' seed='4'/><feColorMatrix values='0 0 0 0 0.42 0 0 0 0 0.30 0 0 0 0 0.14 0 0 0 0.22 0'/></filter><rect width='320' height='320' filter='url(%23n)'/></svg>"),
-    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='600'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.018' numOctaves='4' stitchTiles='stitch' seed='9'/><feColorMatrix values='0 0 0 0 0.6 0 0 0 0 0.45 0 0 0 0 0.24 0 0 0 0.3 0'/></filter><rect width='600' height='600' filter='url(%23n)'/></svg>"),
+    radial-gradient(ellipse 40% 40% at 0% 0%, rgba(160, 120, 50, 0.16), transparent 55%),
+    radial-gradient(ellipse 40% 40% at 100% 0%, rgba(160, 120, 50, 0.12), transparent 55%),
+    radial-gradient(ellipse 40% 40% at 0% 100%, rgba(160, 120, 50, 0.14), transparent 55%),
+    radial-gradient(ellipse 40% 40% at 100% 100%, rgba(160, 120, 50, 0.14), transparent 55%),
+    radial-gradient(circle 12% at 24% 30%, rgba(180, 130, 60, 0.1), transparent 70%),
+    radial-gradient(circle 10% at 72% 18%, rgba(180, 130, 60, 0.08), transparent 70%),
+    radial-gradient(circle 14% at 58% 78%, rgba(180, 130, 60, 0.1), transparent 70%),
+    radial-gradient(circle 11% at 14% 70%, rgba(180, 130, 60, 0.08), transparent 70%),
+    radial-gradient(circle 9% at 88% 55%, rgba(180, 130, 60, 0.07), transparent 70%),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='320' height='320'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='3' stitchTiles='stitch' seed='4'/><feColorMatrix values='0 0 0 0 0.52 0 0 0 0 0.38 0 0 0 0 0.18 0 0 0 0.14 0'/></filter><rect width='320' height='320' filter='url(%23n)'/></svg>"),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='600'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.018' numOctaves='4' stitchTiles='stitch' seed='9'/><feColorMatrix values='0 0 0 0 0.72 0 0 0 0 0.55 0 0 0 0 0.30 0 0 0 0.2 0'/></filter><rect width='600' height='600' filter='url(%23n)'/></svg>"),
     linear-gradient(135deg, var(--parchment-1) 0%, var(--parchment-2) 45%, var(--parchment-3) 100%);
+
+  /* Combat/Fight panel — richer leather-amber texture with gold cast */
+  --combat-bg:
+    url("https://www.transparenttextures.com/patterns/old-mathematics.png"),
+    url("https://www.transparenttextures.com/patterns/textured-paper.png"),
+    radial-gradient(ellipse at top, rgba(255, 200, 100, 0.25), transparent 60%),
+    radial-gradient(ellipse 50% 60% at 50% 100%, rgba(150, 90, 30, 0.22), transparent 70%),
+    radial-gradient(ellipse 35% 35% at 0% 0%, rgba(100, 60, 20, 0.18), transparent 55%),
+    radial-gradient(ellipse 35% 35% at 100% 100%, rgba(100, 60, 20, 0.18), transparent 55%),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='420' height='420'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.012' numOctaves='4' stitchTiles='stitch' seed='12'/><feColorMatrix values='0 0 0 0 0.78 0 0 0 0 0.55 0 0 0 0 0.22 0 0 0 0.32 0'/></filter><rect width='420' height='420' filter='url(%23n)'/></svg>"),
+    linear-gradient(180deg, #f3d68a 0%, #e0b86a 45%, #c89a4a 100%);
 
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
@@ -71,17 +82,18 @@ html, body {
   color: var(--text-cream);
   font-family: "EB Garamond", "Cormorant Garamond", Georgia, serif;
   font-size: 16px;
+  overflow-x: hidden;
 }
 body { min-height: 100vh; min-height: 100dvh; }
 
-/* Sunlit arena ambience — warm daylight glow */
+/* Soft daylight wash on cream paper */
 body::before {
   content: "";
   position: fixed;
   inset: 0;
   background:
-    radial-gradient(ellipse 90% 55% at 50% 0%, rgba(255, 230, 170, 0.3), transparent 60%),
-    radial-gradient(ellipse at center, transparent 80%, rgba(70, 40, 15, 0.12) 100%);
+    radial-gradient(ellipse 90% 50% at 50% 0%, rgba(255, 230, 170, 0.18), transparent 65%),
+    radial-gradient(ellipse at center, transparent 85%, rgba(140, 100, 50, 0.06) 100%);
   z-index: -4;
   pointer-events: none;
 }
@@ -92,8 +104,8 @@ body::before {
   z-index: -3;
   pointer-events: none;
   background:
-    radial-gradient(circle 180px at 6% 8%, rgba(255, 190, 100, 0.22), transparent 70%),
-    radial-gradient(circle 180px at 94% 8%, rgba(255, 190, 100, 0.22), transparent 70%);
+    radial-gradient(circle 180px at 6% 8%, rgba(255, 190, 100, 0.08), transparent 70%),
+    radial-gradient(circle 180px at 94% 8%, rgba(255, 190, 100, 0.08), transparent 70%);
   animation: flicker 3.5s ease-in-out infinite;
 }
 @keyframes flicker {
@@ -109,7 +121,7 @@ body::before {
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  opacity: 1;
+  opacity: 0.28;
   background-image:
     /* fine grain — sand/leather pores */
     url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.78' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.18 0 0 0 0 0.10 0 0 0 0 0.04 0 0 0 0.32 0'/></filter><rect width='240' height='240' filter='url(%23n)'/></svg>"),
@@ -119,24 +131,23 @@ body::before {
     url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='820' height='820'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.011' numOctaves='4' stitchTiles='stitch' seed='7'/><feColorMatrix values='0 0 0 0 0.58 0 0 0 0 0.42 0 0 0 0 0.22 0 0 0 0.4 0'/></filter><rect width='820' height='820' filter='url(%23n)'/></svg>");
 }
 
-/* Scattered darker patches — soft organic blotches across the page */
+/* Scattered warm amber patches — soft sun-kissed blotches */
 .stone-wall::before {
   content: "";
   position: absolute;
   inset: 0;
   background-image:
-    radial-gradient(ellipse 280px 200px at 12% 8%, rgba(70, 40, 15, 0.18), transparent 70%),
-    radial-gradient(ellipse 320px 220px at 88% 22%, rgba(70, 40, 15, 0.14), transparent 70%),
-    radial-gradient(ellipse 380px 260px at 30% 55%, rgba(70, 40, 15, 0.12), transparent 70%),
-    radial-gradient(ellipse 300px 200px at 75% 72%, rgba(70, 40, 15, 0.16), transparent 70%),
-    radial-gradient(ellipse 360px 240px at 18% 92%, rgba(70, 40, 15, 0.14), transparent 70%),
-    radial-gradient(ellipse 280px 200px at 92% 88%, rgba(70, 40, 15, 0.12), transparent 70%);
-  mix-blend-mode: multiply;
+    radial-gradient(ellipse 280px 200px at 12% 8%, rgba(210, 160, 60, 0.16), transparent 70%),
+    radial-gradient(ellipse 320px 220px at 88% 22%, rgba(210, 160, 60, 0.12), transparent 70%),
+    radial-gradient(ellipse 380px 260px at 30% 55%, rgba(210, 160, 60, 0.14), transparent 70%),
+    radial-gradient(ellipse 300px 200px at 75% 72%, rgba(210, 160, 60, 0.15), transparent 70%),
+    radial-gradient(ellipse 360px 240px at 18% 92%, rgba(160, 110, 40, 0.1), transparent 70%),
+    radial-gradient(ellipse 280px 200px at 92% 88%, rgba(160, 110, 40, 0.08), transparent 70%);
 }
 
 .accent {
-  color: var(--gold-bright);
-  text-shadow: 0 0 12px rgba(240, 200, 96, 0.55), 1px 1px 0 rgba(0, 0, 0, 0.7);
+  color: var(--spartan);
+  text-shadow: 1px 1px 0 rgba(255, 240, 200, 0.4);
 }
 
 /* ========================= SETUP SCREEN ========================= */
@@ -156,7 +167,9 @@ body::before {
   padding: 0;
   color: var(--ink);
   isolation: isolate;
-  filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.5)) drop-shadow(0 3px 8px rgba(0, 0, 0, 0.35));
+  filter:
+    drop-shadow(0 4px 10px rgba(160, 110, 40, 0.22))
+    drop-shadow(0 2px 3px rgba(160, 110, 40, 0.14));
 }
 
 .setup-card-bg {
@@ -194,15 +207,13 @@ body::before {
   line-height: 1;
   letter-spacing: 0.08em;
   color: var(--ink);
-  text-shadow: 2px 2px 0 rgba(255, 240, 200, 0.4), 0 0 22px rgba(58, 30, 12, 0.3);
+  text-shadow: 2px 2px 0 rgba(255, 240, 200, 0.4);
 }
 .brand-line.accent {
   font-size: 64px;
   letter-spacing: 0.16em;
   color: var(--spartan);
-  text-shadow:
-    2px 2px 0 rgba(255, 240, 200, 0.35),
-    0 0 22px rgba(139, 10, 10, 0.4);
+  text-shadow: 2px 2px 0 rgba(255, 240, 200, 0.35);
 }
 .brand-tag {
   margin-top: 14px;
@@ -270,7 +281,7 @@ body::before {
   padding: 12px 6px;
   border-top: 2px solid var(--bronze);
   border-bottom: 2px solid var(--bronze);
-  background: linear-gradient(180deg, rgba(212, 168, 58, 0.05), transparent, rgba(212, 168, 58, 0.05));
+  background: linear-gradient(180deg, rgba(245, 192, 32, 0.05), transparent, rgba(245, 192, 32, 0.05));
 }
 
 .app-title {
@@ -278,11 +289,11 @@ body::before {
   font-weight: 900;
   font-size: 22px;
   letter-spacing: 0.12em;
-  color: var(--text-cream);
+  color: var(--ink);
   display: flex;
   align-items: center;
   gap: 12px;
-  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.6);
+  text-shadow: 1px 1px 0 rgba(255, 240, 200, 0.4);
 }
 .app-title .accent { font-size: 24px; letter-spacing: 0.16em; }
 .app-shield {
@@ -290,7 +301,7 @@ body::before {
   font-weight: 900;
   font-size: 22px;
   color: var(--spartan-bright);
-  text-shadow: 0 0 10px rgba(184, 22, 26, 0.6), 0 2px 0 rgba(0, 0, 0, 0.7);
+  text-shadow: 1px 1px 0 rgba(255, 240, 200, 0.4);
 }
 
 .ghost-btn {
@@ -322,14 +333,81 @@ body::before {
 .ghost-btn:active { transform: translateY(1px); color: var(--ink-red); }
 @media (hover: hover) { .ghost-btn:hover { color: var(--ink-red); } }
 
+#rename-btn {
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  padding: 5px 9px;
+  min-height: 26px;
+  font-weight: 600;
+}
+
+/* ===== Winner fanfare + Loser skull (fixed-positioned, no layout shift) ===== */
+.fanfare-particle {
+  position: fixed;
+  font-size: 22px;
+  pointer-events: none;
+  z-index: 1000;
+  opacity: 0;
+  transform: translate(-50%, -50%);
+  animation: fanfare 1.6s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  animation-delay: var(--delay, 0ms);
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.45));
+  will-change: transform, opacity;
+}
+@keyframes fanfare {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.4) rotate(0deg); }
+  18% { opacity: 1; transform: translate(-50%, -50%) scale(1.4) rotate(20deg); }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--dx, 0px)), calc(-50% + var(--dy, -80px))) scale(0.9) rotate(var(--rotate, 360deg));
+  }
+}
+
+.skull-marker {
+  position: fixed;
+  font-size: 70px;
+  pointer-events: none;
+  z-index: 1000;
+  opacity: 0;
+  transform: translate(-50%, -50%);
+  animation: skull-show 1.8s ease-out forwards;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.6)) grayscale(1) brightness(0.85);
+  will-change: transform, opacity;
+}
+@keyframes skull-show {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.25) rotate(-25deg); }
+  18% { opacity: 0.95; transform: translate(-50%, -50%) scale(1.2) rotate(10deg); }
+  35% { opacity: 0.9; transform: translate(-50%, -50%) scale(1) rotate(0deg); }
+  80% { opacity: 0.85; transform: translate(-50%, -50%) scale(1) rotate(0deg); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(0.95) rotate(8deg); }
+}
+
+.hero-side.celebrating { animation: card-cheer 0.6s ease-out; }
+@keyframes card-cheer {
+  0%, 100% { transform: translateY(0); }
+  25% { transform: translateY(-5px); }
+  50% { transform: translateY(-2px); }
+}
+.hero-side.defeated { animation: card-shake 0.5s ease-out; }
+@keyframes card-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-4px); }
+  40% { transform: translateX(4px); }
+  60% { transform: translateX(-3px); }
+  80% { transform: translateX(2px); }
+}
+
 /* ========================= PARCHMENT PANELS ========================= */
 .panel {
   position: relative;
   padding: 0;
   color: var(--ink);
   isolation: isolate;
-  filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.45)) drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+  filter:
+    drop-shadow(0 4px 10px rgba(80, 50, 15, 0.25))
+    drop-shadow(0 2px 3px rgba(80, 50, 15, 0.15));
 }
+
 
 .panel-bg {
   position: absolute;
@@ -451,7 +529,7 @@ body::before {
   left: 50%;
   transform: translateX(-50%);
   font-size: 34px;
-  filter: drop-shadow(0 0 10px rgba(240, 200, 96, 0.9));
+  filter: drop-shadow(0 2px 3px rgba(80, 50, 15, 0.35));
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.3s;
@@ -643,7 +721,7 @@ body::before {
   position: absolute;
   inset: -8px;
   background:
-    radial-gradient(ellipse at center, rgba(240, 200, 96, 0.45), transparent 60%);
+    radial-gradient(ellipse at center, rgba(255, 210, 50, 0.45), transparent 60%);
   z-index: -2;
   animation: champion-aura 2.5s ease-in-out infinite;
 }
@@ -659,8 +737,7 @@ body::before {
   box-shadow:
     inset 0 2px 0 rgba(255, 240, 200, 0.55),
     inset 0 -3px 0 rgba(0, 0, 0, 0.35),
-    0 4px 14px rgba(0, 0, 0, 0.5),
-    0 0 30px rgba(240, 200, 96, 0.4);
+    0 4px 14px rgba(0, 0, 0, 0.4);
 }
 @keyframes champion-glow {
   0%, 100% { transform: scale(1); }
@@ -673,7 +750,7 @@ body::before {
 
 .champion-300-laurel {
   font-size: 32px;
-  filter: drop-shadow(0 0 12px rgba(255, 240, 200, 0.8));
+  filter: drop-shadow(0 2px 3px rgba(80, 50, 15, 0.4));
   animation: laurel-bob 2s ease-in-out infinite;
 }
 @keyframes laurel-bob {
@@ -879,7 +956,7 @@ body::before {
 
 /* ========================= INPUTS ========================= */
 input[type="text"] {
-  background: linear-gradient(180deg, rgba(255, 240, 200, 0.25), rgba(70, 40, 15, 0.1));
+  background: linear-gradient(180deg, rgba(255, 240, 200, 0.4), rgba(245, 192, 32, 0.12));
   border: none;
   border-radius: 4px;
   padding: 14px;
@@ -890,16 +967,16 @@ input[type="text"] {
   width: 100%;
   min-height: 50px;
   box-shadow:
-    inset 0 2px 5px rgba(70, 40, 15, 0.4),
-    inset 0 -1px 0 rgba(255, 240, 200, 0.4);
-  transition: box-shadow 0.15s;
+    inset 0 0 0 1px rgba(245, 192, 32, 0.5),
+    inset 0 2px 4px rgba(245, 192, 32, 0.18),
+    inset 0 -1px 0 rgba(255, 240, 200, 0.5);
+  transition: box-shadow 0.18s;
 }
 input[type="text"]::placeholder { color: var(--ink-faded); font-style: italic; }
 input[type="text"]:focus {
   box-shadow:
-    inset 0 2px 5px rgba(70, 40, 15, 0.4),
-    0 0 0 3px rgba(139, 10, 10, 0.3),
-    0 0 16px rgba(139, 10, 10, 0.25);
+    inset 0 0 0 1.5px var(--gold),
+    inset 0 2px 4px rgba(245, 192, 32, 0.2);
 }
 
 /* ========================= SETUP START BUTTON ========================= */
@@ -993,15 +1070,15 @@ input[type="text"]:focus {
   letter-spacing: 0.26em;
 }
 
-/* RED MARBLE (Spartan / Russata) */
+/* RED MARBLE (Spartan / Russata) — brighter */
 .btn-result-a::before {
   background:
-    radial-gradient(ellipse 40% 30% at 25% 28%, rgba(255, 210, 210, 0.36), transparent 60%),
-    radial-gradient(ellipse 30% 20% at 78% 68%, rgba(40, 0, 0, 0.5), transparent 60%),
-    radial-gradient(ellipse 26% 18% at 62% 22%, rgba(255, 200, 200, 0.2), transparent 70%),
-    radial-gradient(ellipse 22% 14% at 18% 75%, rgba(40, 0, 0, 0.3), transparent 65%),
-    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.55' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.42 0 0 0 0 0.06 0 0 0 0 0.06 0 0 0 0.5 0'/></filter><rect width='220' height='220' filter='url(%23n)'/></svg>"),
-    linear-gradient(140deg, #b83838 0%, #841616 50%, #5a0808 100%);
+    radial-gradient(ellipse 40% 30% at 25% 28%, rgba(255, 220, 220, 0.4), transparent 60%),
+    radial-gradient(ellipse 30% 20% at 78% 68%, rgba(120, 30, 30, 0.3), transparent 60%),
+    radial-gradient(ellipse 26% 18% at 62% 22%, rgba(255, 220, 220, 0.25), transparent 70%),
+    radial-gradient(ellipse 22% 14% at 18% 75%, rgba(120, 30, 30, 0.2), transparent 65%),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.55' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.55 0 0 0 0 0.18 0 0 0 0 0.18 0 0 0 0.35 0'/></filter><rect width='220' height='220' filter='url(%23n)'/></svg>"),
+    linear-gradient(140deg, #ec6262 0%, #d63a3a 50%, #b22424 100%);
 }
 .btn-result-a .btn-result-name {
   color: rgba(28, 0, 0, 0.78);
@@ -1014,15 +1091,15 @@ input[type="text"]:focus {
   text-shadow: 0 1px 0 rgba(255, 210, 210, 0.4);
 }
 
-/* BLUE MARBLE (Veneta) */
+/* BLUE MARBLE (Veneta) — brighter */
 .btn-result-b::before {
   background:
-    radial-gradient(ellipse 40% 30% at 25% 28%, rgba(210, 225, 255, 0.36), transparent 60%),
-    radial-gradient(ellipse 30% 20% at 78% 68%, rgba(0, 5, 30, 0.5), transparent 60%),
-    radial-gradient(ellipse 26% 18% at 62% 22%, rgba(200, 215, 255, 0.2), transparent 70%),
-    radial-gradient(ellipse 22% 14% at 18% 75%, rgba(0, 5, 30, 0.3), transparent 65%),
-    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.55' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.06 0 0 0 0 0.10 0 0 0 0 0.24 0 0 0 0.5 0'/></filter><rect width='220' height='220' filter='url(%23n)'/></svg>"),
-    linear-gradient(140deg, #4a7ed0 0%, #1c3c80 50%, #0a1c4a 100%);
+    radial-gradient(ellipse 40% 30% at 25% 28%, rgba(220, 235, 255, 0.42), transparent 60%),
+    radial-gradient(ellipse 30% 20% at 78% 68%, rgba(20, 40, 90, 0.3), transparent 60%),
+    radial-gradient(ellipse 26% 18% at 62% 22%, rgba(210, 225, 255, 0.25), transparent 70%),
+    radial-gradient(ellipse 22% 14% at 18% 75%, rgba(20, 40, 90, 0.2), transparent 65%),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.55' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.18 0 0 0 0 0.26 0 0 0 0 0.45 0 0 0 0.35 0'/></filter><rect width='220' height='220' filter='url(%23n)'/></svg>"),
+    linear-gradient(140deg, #6a9be8 0%, #4868c0 50%, #2c4d8e 100%);
 }
 .btn-result-b .btn-result-name {
   color: rgba(0, 6, 28, 0.78);
@@ -1035,15 +1112,15 @@ input[type="text"]:focus {
   text-shadow: 0 1px 0 rgba(210, 225, 255, 0.4);
 }
 
-/* PENTELIC MARBLE (Draw — Greek temple white-gold) */
+/* PENTELIC MARBLE (Draw — Greek temple white-gold) — brighter */
 .btn-result-draw::before {
   background:
-    radial-gradient(ellipse 40% 30% at 25% 28%, rgba(255, 255, 240, 0.55), transparent 60%),
-    radial-gradient(ellipse 35% 22% at 72% 70%, rgba(122, 88, 30, 0.32), transparent 60%),
-    radial-gradient(ellipse 26% 18% at 60% 20%, rgba(255, 250, 220, 0.35), transparent 70%),
-    radial-gradient(ellipse 24% 16% at 18% 78%, rgba(122, 88, 30, 0.22), transparent 65%),
-    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.55' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.44 0 0 0 0 0.32 0 0 0 0 0.14 0 0 0 0.32 0'/></filter><rect width='220' height='220' filter='url(%23n)'/></svg>"),
-    linear-gradient(140deg, #f5e4b4 0%, #d8b878 50%, #a88848 100%);
+    radial-gradient(ellipse 40% 30% at 25% 28%, rgba(255, 255, 240, 0.6), transparent 60%),
+    radial-gradient(ellipse 35% 22% at 72% 70%, rgba(160, 120, 50, 0.22), transparent 60%),
+    radial-gradient(ellipse 26% 18% at 60% 20%, rgba(255, 250, 220, 0.4), transparent 70%),
+    radial-gradient(ellipse 24% 16% at 18% 78%, rgba(160, 120, 50, 0.16), transparent 65%),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.55' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.56 0 0 0 0 0.44 0 0 0 0 0.22 0 0 0 0.24 0'/></filter><rect width='220' height='220' filter='url(%23n)'/></svg>"),
+    linear-gradient(140deg, #fcecc4 0%, #ecd28e 50%, #c8a868 100%);
 }
 .btn-result-draw .btn-result-name {
   color: rgba(58, 32, 6, 0.8);

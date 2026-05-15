@@ -153,8 +153,59 @@
       saveState();
       render();
       flashButton(btn, result);
+      if (result === "A" || result === "B") triggerCelebration(result);
     });
   });
+
+  function triggerCelebration(result) {
+    const winSel = result === "A" ? ".hero-a" : ".hero-b";
+    const losSel = result === "A" ? ".hero-b" : ".hero-a";
+    const winner = document.querySelector(winSel);
+    const loser = document.querySelector(losSel);
+    if (!winner || !loser) return;
+
+    winner.classList.remove("celebrating");
+    loser.classList.remove("defeated");
+    void winner.offsetWidth;
+    winner.classList.add("celebrating");
+    loser.classList.add("defeated");
+
+    // Winner fanfare particles — fixed-positioned to viewport, no layout impact
+    const wRect = winner.getBoundingClientRect();
+    const wcx = wRect.left + wRect.width / 2;
+    const wcy = wRect.top + wRect.height * 0.45;
+    const emojis = ["🎉", "✨", "⚔", "🎊", "✨", "⭐", "🎉", "✨"];
+    emojis.forEach((e, i) => {
+      const p = document.createElement("span");
+      p.className = "fanfare-particle";
+      p.textContent = e;
+      p.style.left = `${wcx}px`;
+      p.style.top = `${wcy}px`;
+      const angle = (i / emojis.length) * Math.PI * 2 + Math.random() * 0.4;
+      const dist = 40 + Math.random() * 30;
+      p.style.setProperty("--dx", `${Math.cos(angle) * dist}px`);
+      p.style.setProperty("--dy", `${Math.sin(angle) * dist - 30}px`);
+      p.style.setProperty("--rotate", `${(Math.random() - 0.5) * 540}deg`);
+      p.style.setProperty("--delay", `${i * 40}ms`);
+      document.body.appendChild(p);
+      setTimeout(() => p.remove(), 2000);
+    });
+
+    // Loser skull — fixed-positioned
+    const lRect = loser.getBoundingClientRect();
+    const skull = document.createElement("span");
+    skull.className = "skull-marker";
+    skull.textContent = "💀";
+    skull.style.left = `${lRect.left + lRect.width / 2}px`;
+    skull.style.top = `${lRect.top + lRect.height * 0.45}px`;
+    document.body.appendChild(skull);
+    setTimeout(() => skull.remove(), 1900);
+
+    setTimeout(() => {
+      winner.classList.remove("celebrating");
+      loser.classList.remove("defeated");
+    }, 1900);
+  }
 
   els.undoBtn.addEventListener("click", () => {
     if (!state || state.matches.length === 0) return;
