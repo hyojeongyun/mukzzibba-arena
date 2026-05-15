@@ -1,0 +1,1367 @@
+:root {
+  /* Very bright sandstone — sunlit arena floor */
+  --bg: #c4a374;
+  --stone-deep: #b08a5a;
+
+  /* Very bright aged parchment (cream) */
+  --parchment-1: #faecc4;
+  --parchment-2: #f0dba8;
+  --parchment-3: #e0c688;
+  --parchment-4: #c8a868;
+  --parchment-burn: #8a6a30;
+
+  /* Ink */
+  --ink: #2a1808;
+  --ink-dim: #4a2e15;
+  --ink-faded: #7a5a32;
+  --ink-red: #8a1414;
+  --ink-red-bright: #c02828;
+  --ink-blue: #1a3a78;
+  --ink-blue-bright: #3565b8;
+  --ink-gold: #8a6a25;
+
+  /* Bright accents */
+  --gold: #d4a83a;
+  --gold-bright: #f0c860;
+  --bronze: #8b6a3a;
+
+  /* Spartan red */
+  --spartan: #b01515;
+  --spartan-bright: #d83232;
+  --wax: #8a1414;
+  --wax-bright: #c52828;
+
+  /* Light text on dark page */
+  --text-cream: #f5e8cc;
+  --text-cream-dim: #c5a878;
+
+  /* Parchment background — lighter, less burned */
+  --parchment-bg:
+    url("https://www.transparenttextures.com/patterns/old-mathematics.png"),
+    radial-gradient(ellipse 45% 45% at 0% 0%, rgba(122, 88, 40, 0.28), transparent 55%),
+    radial-gradient(ellipse 45% 45% at 100% 0%, rgba(122, 88, 40, 0.22), transparent 55%),
+    radial-gradient(ellipse 45% 45% at 0% 100%, rgba(122, 88, 40, 0.26), transparent 55%),
+    radial-gradient(ellipse 45% 45% at 100% 100%, rgba(122, 88, 40, 0.24), transparent 55%),
+    radial-gradient(circle 12% at 24% 30%, rgba(160, 110, 50, 0.16), transparent 70%),
+    radial-gradient(circle 10% at 72% 18%, rgba(160, 110, 50, 0.14), transparent 70%),
+    radial-gradient(circle 14% at 58% 78%, rgba(160, 110, 50, 0.18), transparent 70%),
+    radial-gradient(circle 11% at 14% 70%, rgba(160, 110, 50, 0.14), transparent 70%),
+    radial-gradient(circle 9% at 88% 55%, rgba(160, 110, 50, 0.12), transparent 70%),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='320' height='320'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='3' stitchTiles='stitch' seed='4'/><feColorMatrix values='0 0 0 0 0.42 0 0 0 0 0.30 0 0 0 0 0.14 0 0 0 0.22 0'/></filter><rect width='320' height='320' filter='url(%23n)'/></svg>"),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='600'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.018' numOctaves='4' stitchTiles='stitch' seed='9'/><feColorMatrix values='0 0 0 0 0.6 0 0 0 0 0.45 0 0 0 0 0.24 0 0 0 0.3 0'/></filter><rect width='600' height='600' filter='url(%23n)'/></svg>"),
+    linear-gradient(135deg, var(--parchment-1) 0%, var(--parchment-2) 45%, var(--parchment-3) 100%);
+
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text-cream);
+  font-family: "EB Garamond", "Cormorant Garamond", Georgia, serif;
+  font-size: 16px;
+}
+body { min-height: 100vh; min-height: 100dvh; }
+
+/* Sunlit arena ambience — warm daylight glow */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 90% 55% at 50% 0%, rgba(255, 230, 170, 0.3), transparent 60%),
+    radial-gradient(ellipse at center, transparent 80%, rgba(70, 40, 15, 0.12) 100%);
+  z-index: -4;
+  pointer-events: none;
+}
+
+.torchlight {
+  position: fixed;
+  inset: 0;
+  z-index: -3;
+  pointer-events: none;
+  background:
+    radial-gradient(circle 180px at 6% 8%, rgba(255, 190, 100, 0.22), transparent 70%),
+    radial-gradient(circle 180px at 94% 8%, rgba(255, 190, 100, 0.22), transparent 70%);
+  animation: flicker 3.5s ease-in-out infinite;
+}
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  47% { opacity: 0.92; }
+  52% { opacity: 1; }
+  76% { opacity: 0.96; }
+}
+
+/* Organic bg texture — sand grain + weathering + soft patches (no rigid grid) */
+.stone-wall {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 1;
+  background-image:
+    /* fine grain — sand/leather pores */
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.78' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.18 0 0 0 0 0.10 0 0 0 0 0.04 0 0 0 0.32 0'/></filter><rect width='240' height='240' filter='url(%23n)'/></svg>"),
+    /* medium weathering — scuffs, patina */
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='420' height='420'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.09' numOctaves='3' stitchTiles='stitch' seed='3'/><feColorMatrix values='0 0 0 0 0.22 0 0 0 0 0.14 0 0 0 0 0.06 0 0 0 0.34 0'/></filter><rect width='420' height='420' filter='url(%23n)'/></svg>"),
+    /* large-scale stains — dirt patches, sun-bleached areas */
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='820' height='820'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.011' numOctaves='4' stitchTiles='stitch' seed='7'/><feColorMatrix values='0 0 0 0 0.58 0 0 0 0 0.42 0 0 0 0 0.22 0 0 0 0.4 0'/></filter><rect width='820' height='820' filter='url(%23n)'/></svg>");
+}
+
+/* Scattered darker patches — soft organic blotches across the page */
+.stone-wall::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(ellipse 280px 200px at 12% 8%, rgba(70, 40, 15, 0.18), transparent 70%),
+    radial-gradient(ellipse 320px 220px at 88% 22%, rgba(70, 40, 15, 0.14), transparent 70%),
+    radial-gradient(ellipse 380px 260px at 30% 55%, rgba(70, 40, 15, 0.12), transparent 70%),
+    radial-gradient(ellipse 300px 200px at 75% 72%, rgba(70, 40, 15, 0.16), transparent 70%),
+    radial-gradient(ellipse 360px 240px at 18% 92%, rgba(70, 40, 15, 0.14), transparent 70%),
+    radial-gradient(ellipse 280px 200px at 92% 88%, rgba(70, 40, 15, 0.12), transparent 70%);
+  mix-blend-mode: multiply;
+}
+
+.accent {
+  color: var(--gold-bright);
+  text-shadow: 0 0 12px rgba(240, 200, 96, 0.55), 1px 1px 0 rgba(0, 0, 0, 0.7);
+}
+
+/* ========================= SETUP SCREEN ========================= */
+.setup-screen {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: calc(24px + var(--safe-top)) max(20px, var(--safe-right)) calc(24px + var(--safe-bottom)) max(20px, var(--safe-left));
+}
+
+.setup-card {
+  width: 100%;
+  max-width: 440px;
+  position: relative;
+  padding: 0;
+  color: var(--ink);
+  isolation: isolate;
+  filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.5)) drop-shadow(0 3px 8px rgba(0, 0, 0, 0.35));
+}
+
+.setup-card-bg {
+  position: absolute;
+  inset: 0;
+  background: var(--parchment-bg);
+  background-size: 220px, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 320px, 600px, 100% 100%;
+  background-repeat: repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, repeat, repeat, no-repeat;
+  filter: url(#paper-edge);
+  z-index: 0;
+}
+
+.setup-card-content {
+  position: relative;
+  z-index: 1;
+  padding: 40px 32px;
+  text-align: center;
+}
+
+.ribbon {
+  font-family: "Cinzel", serif;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.22em;
+  color: var(--spartan);
+  margin: 6px 0;
+  text-shadow: 1px 1px 0 rgba(255, 240, 200, 0.3);
+}
+
+.setup-brand { margin: 12px 0; }
+.brand-line {
+  font-family: "Cinzel Decorative", "Cinzel", serif;
+  font-weight: 900;
+  font-size: 46px;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+  text-shadow: 2px 2px 0 rgba(255, 240, 200, 0.4), 0 0 22px rgba(58, 30, 12, 0.3);
+}
+.brand-line.accent {
+  font-size: 64px;
+  letter-spacing: 0.16em;
+  color: var(--spartan);
+  text-shadow:
+    2px 2px 0 rgba(255, 240, 200, 0.35),
+    0 0 22px rgba(139, 10, 10, 0.4);
+}
+.brand-tag {
+  margin-top: 14px;
+  font-family: "Cinzel", serif;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.4em;
+  color: var(--ink-gold);
+}
+
+.setup-sub {
+  color: var(--ink-dim);
+  font-size: 15px;
+  font-style: italic;
+  line-height: 1.7;
+  margin: 18px 0 26px;
+}
+.setup-sub strong {
+  color: var(--ink-red);
+  font-weight: 700;
+  font-style: normal;
+  font-size: 18px;
+}
+.setup-sub em {
+  color: var(--ink-gold);
+  font-weight: 700;
+}
+
+.setup-form { display: grid; gap: 14px; }
+.setup-field { display: grid; gap: 6px; text-align: left; }
+.setup-label {
+  font-family: "Cinzel", serif;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  color: var(--ink-red);
+}
+.setup-vs {
+  font-family: "Cinzel", serif;
+  font-weight: 900;
+  font-size: 16px;
+  color: var(--ink-gold);
+  text-align: center;
+  letter-spacing: 0.3em;
+}
+.setup-start {
+  margin-top: 14px;
+  width: 100%;
+}
+
+/* ========================= APP SCREEN ========================= */
+.app-screen {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: calc(20px + var(--safe-top)) max(14px, var(--safe-right)) calc(28px + var(--safe-bottom)) max(14px, var(--safe-left));
+  display: grid;
+  gap: 18px;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 6px;
+  border-top: 2px solid var(--bronze);
+  border-bottom: 2px solid var(--bronze);
+  background: linear-gradient(180deg, rgba(212, 168, 58, 0.05), transparent, rgba(212, 168, 58, 0.05));
+}
+
+.app-title {
+  font-family: "Cinzel Decorative", "Cinzel", serif;
+  font-weight: 900;
+  font-size: 22px;
+  letter-spacing: 0.12em;
+  color: var(--text-cream);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.6);
+}
+.app-title .accent { font-size: 24px; letter-spacing: 0.16em; }
+.app-shield {
+  font-family: "Cinzel", serif;
+  font-weight: 900;
+  font-size: 22px;
+  color: var(--spartan-bright);
+  text-shadow: 0 0 10px rgba(184, 22, 26, 0.6), 0 2px 0 rgba(0, 0, 0, 0.7);
+}
+
+.ghost-btn {
+  position: relative;
+  background: transparent;
+  border: none;
+  color: var(--ink);
+  padding: 10px 16px;
+  font-family: "Cinzel", serif;
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  cursor: pointer;
+  min-height: 40px;
+  touch-action: manipulation;
+  transition: transform 0.08s, color 0.15s;
+  z-index: 0;
+  isolation: isolate;
+}
+.ghost-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--parchment-bg);
+  background-size: 180px, cover, cover, cover, cover, cover, cover, cover, cover, cover, 280px, 480px, cover;
+  filter: url(#paper-edge-tiny) drop-shadow(0 2px 4px rgba(0,0,0,0.5));
+  z-index: -1;
+}
+.ghost-btn:active { transform: translateY(1px); color: var(--ink-red); }
+@media (hover: hover) { .ghost-btn:hover { color: var(--ink-red); } }
+
+/* ========================= PARCHMENT PANELS ========================= */
+.panel {
+  position: relative;
+  padding: 0;
+  color: var(--ink);
+  isolation: isolate;
+  filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.45)) drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+}
+
+.panel-bg {
+  position: absolute;
+  inset: 0;
+  background: var(--parchment-bg);
+  background-size: 220px, cover, cover, cover, cover, cover, cover, cover, cover, cover, 320px, 600px, cover;
+  background-repeat: repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, repeat, repeat, no-repeat;
+  filter: url(#paper-edge);
+  z-index: 0;
+}
+
+.panel-content,
+.panel > .accordion-summary,
+.panel > .accordion-body {
+  position: relative;
+  z-index: 1;
+  padding: 28px 24px;
+}
+
+.panel h2 {
+  font-family: "Cinzel", serif;
+  font-weight: 900;
+  font-size: 17px;
+  letter-spacing: 0.22em;
+  margin: 0 0 18px;
+  text-transform: uppercase;
+  color: var(--ink-red);
+  text-align: center;
+  text-shadow: 1px 1px 0 rgba(255, 240, 200, 0.35);
+}
+
+.arena-heading { font-size: 19px !important; }
+
+/* ========================= SCOREBOARD ========================= */
+.scoreboard-header {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  margin-bottom: 8px;
+  gap: 10px;
+}
+.scoreboard-header h2 {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  margin-bottom: 8px;
+}
+
+.round-badge {
+  grid-column: 3;
+  grid-row: 2;
+  justify-self: end;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 6px 14px;
+  position: relative;
+  isolation: isolate;
+}
+.round-badge::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 30% 30%, rgba(255, 200, 200, 0.18), transparent 50%),
+    linear-gradient(180deg, var(--ink-red), var(--wax) 60%, #3a0808);
+  filter: url(#paper-edge-tiny);
+  z-index: -1;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+}
+.round-label {
+  font-family: "Cinzel", serif;
+  font-weight: 700;
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  color: rgba(255, 220, 200, 0.85);
+}
+.round-num {
+  font-family: "Cinzel", serif;
+  font-weight: 900;
+  font-size: 22px;
+  line-height: 1;
+  color: #f5e6d0;
+  letter-spacing: 0.04em;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
+}
+
+.vs-hero {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 8px;
+  align-items: stretch;
+  padding: 18px 0 6px;
+}
+
+.hero-side {
+  position: relative;
+  text-align: center;
+  padding: 26px 8px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  isolation: isolate;
+}
+.hero-side::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  background:
+    radial-gradient(ellipse at center, rgba(58, 30, 12, 0.1), rgba(58, 30, 12, 0.25));
+  filter: url(#paper-edge-small);
+  z-index: -1;
+  box-shadow: inset 0 2px 3px rgba(58, 30, 12, 0.18);
+}
+.hero-side > * { position: relative; z-index: 1; }
+
+.hero-crown {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 34px;
+  filter: drop-shadow(0 0 10px rgba(240, 200, 96, 0.9));
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+  z-index: 2;
+}
+.hero-crown.show {
+  opacity: 1;
+  animation: lion-bounce 2.2s ease-in-out infinite;
+}
+@keyframes lion-bounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(-4px); }
+}
+
+.hero-label {
+  font-family: "Cinzel", serif;
+  font-weight: 700;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  color: var(--ink-dim);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.lambda {
+  font-family: "Cinzel", serif;
+  font-weight: 900;
+  font-size: 14px;
+}
+.hero-a .hero-label .lambda { color: var(--spartan); text-shadow: 0 0 4px rgba(139, 10, 10, 0.4); }
+.hero-b .hero-label .lambda { color: var(--ink-blue); text-shadow: 0 0 4px rgba(24, 48, 90, 0.4); }
+
+.hero-name {
+  font-family: "Cinzel Decorative", "Cinzel", serif;
+  font-weight: 900;
+  font-size: 20px;
+  letter-spacing: 0.04em;
+  margin: 8px 0 14px;
+  word-break: break-word;
+  line-height: 1.1;
+  text-shadow: 1px 1px 0 rgba(255, 240, 200, 0.3);
+}
+.hero-a .hero-name { color: var(--spartan); }
+.hero-b .hero-name { color: var(--ink-blue); }
+
+.hero-wins {
+  font-family: "Cinzel", serif;
+  font-weight: 900;
+  font-size: 56px;
+  line-height: 0.9;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 2px 2px 0 rgba(255, 240, 200, 0.4);
+  letter-spacing: -0.02em;
+}
+.hero-a .hero-wins { color: var(--spartan); }
+.hero-b .hero-wins { color: var(--ink-blue); }
+
+.hero-wins-label {
+  font-family: "Cinzel", serif;
+  font-weight: 700;
+  font-size: 9px;
+  letter-spacing: 0.24em;
+  color: var(--ink-gold);
+  margin-top: 8px;
+}
+
+.hero-rate {
+  font-family: "Cinzel", serif;
+  font-weight: 700;
+  font-size: 12px;
+  margin-top: 8px;
+  letter-spacing: 0.08em;
+  color: var(--ink-dim);
+}
+
+/* ========================= WAX SEAL (VS MEDALLION) ========================= */
+.hero-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 2px;
+}
+.arena-medallion {
+  position: relative;
+  width: 80px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  isolation: isolate;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.6));
+}
+.arena-medallion::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 32% 30%, rgba(255, 130, 130, 0.4), transparent 35%),
+    radial-gradient(circle, var(--wax-bright) 0%, var(--wax) 55%, #3a0a0a 100%);
+  filter: url(#paper-edge-small);
+  box-shadow:
+    inset 0 3px 6px rgba(255, 200, 200, 0.35),
+    inset 0 -5px 8px rgba(0, 0, 0, 0.55),
+    inset 0 0 18px rgba(0, 0, 0, 0.4);
+  z-index: -1;
+}
+.medallion-swords {
+  font-size: 32px;
+  color: var(--gold-bright);
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.9));
+  animation: medallion-glow 3s ease-in-out infinite;
+}
+@keyframes medallion-glow {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+}
+
+/* ========================= VICTOR BANNER (PRE-300) ========================= */
+.victor-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin: 20px 0 4px;
+  padding: 12px 16px;
+  position: relative;
+  isolation: isolate;
+}
+.victor-banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, rgba(58, 30, 12, 0.18), rgba(58, 30, 12, 0.32));
+  filter: url(#paper-edge-small);
+  z-index: -1;
+  box-shadow:
+    inset 0 1px 2px rgba(0, 0, 0, 0.35),
+    inset 0 -1px 0 rgba(255, 240, 200, 0.25);
+}
+.victor-banner::after {
+  display: none;
+}
+
+.laurel {
+  font-size: 26px;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.5));
+}
+.victor-text-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+  text-align: center;
+}
+.victor-title {
+  font-family: "Cinzel", serif;
+  font-weight: 700;
+  font-size: 10px;
+  letter-spacing: 0.24em;
+  color: var(--ink-gold);
+  white-space: nowrap;
+}
+.victor-name {
+  font-family: "Cinzel Decorative", "Cinzel", serif;
+  font-weight: 900;
+  font-size: 22px;
+  letter-spacing: 0.08em;
+  color: var(--ink-red);
+  text-shadow: 1px 1px 0 rgba(255, 240, 200, 0.3);
+  word-break: break-word;
+  line-height: 1.1;
+}
+
+/* ========================= CHAMPION AT 300 — ΒΑΣΙΛΕΥΣ ========================= */
+.champion-300 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin: 22px 0 8px;
+  padding: 16px 14px;
+  position: relative;
+  isolation: isolate;
+  animation: champion-glow 2.5s ease-in-out infinite;
+}
+.champion-300-aura {
+  position: absolute;
+  inset: -8px;
+  background:
+    radial-gradient(ellipse at center, rgba(240, 200, 96, 0.45), transparent 60%);
+  z-index: -2;
+  animation: champion-aura 2.5s ease-in-out infinite;
+}
+.champion-300::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 30% 30%, rgba(255, 240, 200, 0.4), transparent 50%),
+    linear-gradient(180deg, var(--gold-bright), var(--gold) 50%, var(--bronze));
+  filter: url(#paper-edge-small);
+  z-index: -1;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 240, 200, 0.55),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.35),
+    0 4px 14px rgba(0, 0, 0, 0.5),
+    0 0 30px rgba(240, 200, 96, 0.4);
+}
+@keyframes champion-glow {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.015); }
+}
+@keyframes champion-aura {
+  0%, 100% { opacity: 0.85; }
+  50% { opacity: 1; }
+}
+
+.champion-300-laurel {
+  font-size: 32px;
+  filter: drop-shadow(0 0 12px rgba(255, 240, 200, 0.8));
+  animation: laurel-bob 2s ease-in-out infinite;
+}
+@keyframes laurel-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+.champion-300-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  text-align: center;
+}
+.champion-300-title {
+  font-family: "Cinzel", serif;
+  font-weight: 900;
+  font-size: 11px;
+  letter-spacing: 0.28em;
+  color: #2a1808;
+  text-shadow: 0 1px 0 rgba(255, 240, 200, 0.5);
+  white-space: nowrap;
+}
+.champion-300-name {
+  font-family: "Cinzel Decorative", "Cinzel", serif;
+  font-weight: 900;
+  font-size: 26px;
+  letter-spacing: 0.08em;
+  color: #2a1808;
+  text-shadow: 0 2px 0 rgba(255, 240, 200, 0.5);
+  word-break: break-word;
+  line-height: 1.1;
+}
+.champion-300-sub {
+  font-family: "Cinzel", serif;
+  font-weight: 700;
+  font-size: 9px;
+  letter-spacing: 0.3em;
+  color: var(--spartan);
+  text-shadow: 0 1px 0 rgba(255, 240, 200, 0.4);
+}
+
+/* ========================= META CHIPS ========================= */
+.hero-meta {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 18px;
+  flex-wrap: wrap;
+}
+.meta-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  position: relative;
+  isolation: isolate;
+  font-family: "Cinzel", serif;
+  font-weight: 700;
+  font-size: 11px;
+  color: var(--ink-dim);
+  letter-spacing: 0.1em;
+}
+.meta-chip::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse, rgba(58, 30, 12, 0.12), rgba(58, 30, 12, 0.24));
+  filter: url(#paper-edge-tiny);
+  z-index: -1;
+  box-shadow:
+    inset 0 1px 2px rgba(0, 0, 0, 0.2),
+    inset 0 -1px 0 rgba(255, 240, 200, 0.25);
+}
+.meta-chip strong {
+  color: var(--ink-red);
+  font-weight: 900;
+  font-size: 13px;
+}
+
+/* ========================= RACE TO 300 ========================= */
+.race-section {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px dashed rgba(58, 30, 12, 0.35);
+}
+.race-title {
+  font-family: "Cinzel", serif;
+  font-weight: 900;
+  font-size: 12px;
+  letter-spacing: 0.22em;
+  color: var(--spartan);
+  text-align: center;
+  margin-bottom: 14px;
+  text-shadow: 1px 1px 0 rgba(255, 240, 200, 0.3);
+}
+.race-rows { display: grid; gap: 10px; }
+.race-row {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  align-items: center;
+  gap: 10px;
+}
+.race-flag {
+  font-family: "Cinzel", serif;
+  font-weight: 900;
+  font-size: 22px;
+  text-align: center;
+  line-height: 1;
+  text-shadow: 0 0 6px rgba(0, 0, 0, 0.4);
+}
+.race-row-a .race-flag { color: var(--spartan); }
+.race-row-b .race-flag { color: var(--ink-blue); }
+
+.race-track {
+  position: relative;
+  height: 20px;
+  background: rgba(40, 20, 5, 0.55);
+  border-radius: 3px;
+  overflow: hidden;
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.6),
+    inset 0 -1px 0 rgba(255, 240, 200, 0.18);
+}
+.race-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0%;
+  transition: width 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.race-row-a .race-fill {
+  background:
+    linear-gradient(180deg, var(--spartan-bright), var(--spartan) 60%, #5a0808);
+  box-shadow: inset 0 1px 0 rgba(255, 200, 200, 0.3), inset 0 -1px 0 rgba(0, 0, 0, 0.3);
+}
+.race-row-b .race-fill {
+  background:
+    linear-gradient(180deg, var(--ink-blue-bright), var(--ink-blue) 60%, #0a1830);
+  box-shadow: inset 0 1px 0 rgba(200, 220, 255, 0.3), inset 0 -1px 0 rgba(0, 0, 0, 0.3);
+}
+.race-num {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Cinzel", serif;
+  font-weight: 900;
+  font-size: 12px;
+  color: #f5e6d0;
+  letter-spacing: 0.08em;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.8), 0 0 6px rgba(0, 0, 0, 0.6);
+  font-variant-numeric: tabular-nums;
+}
+
+.race-goal {
+  margin-top: 12px;
+  font-family: "Cinzel", serif;
+  font-weight: 700;
+  font-size: 10px;
+  letter-spacing: 0.24em;
+  color: var(--ink-gold);
+  text-align: center;
+  font-style: italic;
+}
+
+/* ========================= COMBAT PANEL ========================= */
+.fight-header {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  margin-bottom: 16px;
+  gap: 10px;
+}
+.fight-header h2 {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  margin-bottom: 6px;
+}
+.next-round {
+  grid-column: 3;
+  grid-row: 2;
+  justify-self: end;
+  font-family: "Cinzel", serif;
+  font-weight: 700;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  color: var(--ink-gold);
+  padding: 5px 12px;
+  position: relative;
+  isolation: isolate;
+}
+.next-round::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse, rgba(58, 30, 12, 0.15), rgba(58, 30, 12, 0.28));
+  filter: url(#paper-edge-tiny);
+  z-index: -1;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.2), inset 0 -1px 0 rgba(255, 240, 200, 0.22);
+}
+
+/* ========================= INPUTS ========================= */
+input[type="text"] {
+  background: linear-gradient(180deg, rgba(255, 240, 200, 0.25), rgba(70, 40, 15, 0.1));
+  border: none;
+  border-radius: 4px;
+  padding: 14px;
+  color: var(--ink);
+  font-family: "EB Garamond", serif;
+  font-size: 16px;
+  outline: none;
+  width: 100%;
+  min-height: 50px;
+  box-shadow:
+    inset 0 2px 5px rgba(70, 40, 15, 0.4),
+    inset 0 -1px 0 rgba(255, 240, 200, 0.4);
+  transition: box-shadow 0.15s;
+}
+input[type="text"]::placeholder { color: var(--ink-faded); font-style: italic; }
+input[type="text"]:focus {
+  box-shadow:
+    inset 0 2px 5px rgba(70, 40, 15, 0.4),
+    0 0 0 3px rgba(139, 10, 10, 0.3),
+    0 0 16px rgba(139, 10, 10, 0.25);
+}
+
+/* ========================= SETUP START BUTTON ========================= */
+.btn-enter {
+  background: transparent;
+  border: none;
+  color: #f5e6d0;
+  padding: 18px 18px;
+  font-family: "Cinzel", serif;
+  font-weight: 900;
+  font-size: 13px;
+  letter-spacing: 0.26em;
+  cursor: pointer;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.7), 0 0 10px rgba(255, 200, 200, 0.4);
+  min-height: 56px;
+  touch-action: manipulation;
+  transition: transform 0.08s, filter 0.15s;
+  position: relative;
+  isolation: isolate;
+}
+.btn-enter::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 30% 30%, rgba(255, 200, 200, 0.35), transparent 50%),
+    linear-gradient(180deg, var(--spartan-bright), var(--spartan) 60%, #4a0808);
+  filter: url(#paper-edge-small);
+  z-index: -1;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 200, 200, 0.4),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.45),
+    0 4px 12px rgba(0, 0, 0, 0.55);
+}
+.btn-enter:active { transform: translateY(2px); filter: brightness(0.92); }
+@media (hover: hover) { .btn-enter:hover { filter: brightness(1.08); } }
+
+/* ========================= COMBAT BUTTONS — CARVED MARBLE SLABS ========================= */
+.result-row {
+  display: grid;
+  grid-template-columns: 1fr 0.65fr 1fr;
+  gap: 12px;
+}
+.btn-result {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 18px 8px;
+  border: none;
+  background: transparent;
+  font-family: "Cinzel", "Cinzel Decorative", serif;
+  font-weight: 900;
+  cursor: pointer;
+  transition: transform 0.08s, filter 0.15s;
+  min-height: 96px;
+  touch-action: manipulation;
+  position: relative;
+  isolation: isolate;
+}
+.btn-result::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  filter: url(#paper-edge-small);
+  z-index: -1;
+  /* Stone slab bevel — light top/left edges, dark bottom/right edges */
+  box-shadow:
+    inset 0 3px 0 rgba(255, 255, 255, 0.28),
+    inset 0 -4px 0 rgba(0, 0, 0, 0.42),
+    inset 3px 0 0 rgba(255, 255, 255, 0.14),
+    inset -3px 0 0 rgba(0, 0, 0, 0.22),
+    inset 0 0 30px rgba(0, 0, 0, 0.18),
+    0 5px 12px rgba(0, 0, 0, 0.55),
+    0 1px 0 rgba(255, 255, 255, 0.12);
+}
+.btn-result:active { transform: translateY(2px); filter: brightness(0.92); }
+
+/* Engraved text — letters sunken into stone */
+.btn-result-name {
+  font-size: 19px;
+  letter-spacing: 0.05em;
+  line-height: 1.1;
+  word-break: break-word;
+}
+.btn-result-sub {
+  font-family: "Cinzel", serif;
+  font-weight: 700;
+  font-size: 10px;
+  letter-spacing: 0.26em;
+}
+
+/* RED MARBLE (Spartan / Russata) */
+.btn-result-a::before {
+  background:
+    radial-gradient(ellipse 40% 30% at 25% 28%, rgba(255, 210, 210, 0.36), transparent 60%),
+    radial-gradient(ellipse 30% 20% at 78% 68%, rgba(40, 0, 0, 0.5), transparent 60%),
+    radial-gradient(ellipse 26% 18% at 62% 22%, rgba(255, 200, 200, 0.2), transparent 70%),
+    radial-gradient(ellipse 22% 14% at 18% 75%, rgba(40, 0, 0, 0.3), transparent 65%),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.55' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.42 0 0 0 0 0.06 0 0 0 0 0.06 0 0 0 0.5 0'/></filter><rect width='220' height='220' filter='url(%23n)'/></svg>"),
+    linear-gradient(140deg, #b83838 0%, #841616 50%, #5a0808 100%);
+}
+.btn-result-a .btn-result-name {
+  color: rgba(28, 0, 0, 0.78);
+  text-shadow:
+    0 1.5px 0 rgba(255, 210, 210, 0.42),
+    0 -1px 0 rgba(0, 0, 0, 0.5);
+}
+.btn-result-a .btn-result-sub {
+  color: rgba(28, 0, 0, 0.65);
+  text-shadow: 0 1px 0 rgba(255, 210, 210, 0.4);
+}
+
+/* BLUE MARBLE (Veneta) */
+.btn-result-b::before {
+  background:
+    radial-gradient(ellipse 40% 30% at 25% 28%, rgba(210, 225, 255, 0.36), transparent 60%),
+    radial-gradient(ellipse 30% 20% at 78% 68%, rgba(0, 5, 30, 0.5), transparent 60%),
+    radial-gradient(ellipse 26% 18% at 62% 22%, rgba(200, 215, 255, 0.2), transparent 70%),
+    radial-gradient(ellipse 22% 14% at 18% 75%, rgba(0, 5, 30, 0.3), transparent 65%),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.55' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.06 0 0 0 0 0.10 0 0 0 0 0.24 0 0 0 0.5 0'/></filter><rect width='220' height='220' filter='url(%23n)'/></svg>"),
+    linear-gradient(140deg, #4a7ed0 0%, #1c3c80 50%, #0a1c4a 100%);
+}
+.btn-result-b .btn-result-name {
+  color: rgba(0, 6, 28, 0.78);
+  text-shadow:
+    0 1.5px 0 rgba(210, 225, 255, 0.42),
+    0 -1px 0 rgba(0, 0, 0, 0.5);
+}
+.btn-result-b .btn-result-sub {
+  color: rgba(0, 6, 28, 0.65);
+  text-shadow: 0 1px 0 rgba(210, 225, 255, 0.4);
+}
+
+/* PENTELIC MARBLE (Draw — Greek temple white-gold) */
+.btn-result-draw::before {
+  background:
+    radial-gradient(ellipse 40% 30% at 25% 28%, rgba(255, 255, 240, 0.55), transparent 60%),
+    radial-gradient(ellipse 35% 22% at 72% 70%, rgba(122, 88, 30, 0.32), transparent 60%),
+    radial-gradient(ellipse 26% 18% at 60% 20%, rgba(255, 250, 220, 0.35), transparent 70%),
+    radial-gradient(ellipse 24% 16% at 18% 78%, rgba(122, 88, 30, 0.22), transparent 65%),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.55' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.44 0 0 0 0 0.32 0 0 0 0 0.14 0 0 0 0.32 0'/></filter><rect width='220' height='220' filter='url(%23n)'/></svg>"),
+    linear-gradient(140deg, #f5e4b4 0%, #d8b878 50%, #a88848 100%);
+}
+.btn-result-draw .btn-result-name {
+  color: rgba(58, 32, 6, 0.8);
+  text-shadow:
+    0 1.5px 0 rgba(255, 250, 220, 0.65),
+    0 -1px 0 rgba(0, 0, 0, 0.35);
+}
+.btn-result-draw .btn-result-sub {
+  color: rgba(70, 40, 10, 0.6);
+  text-shadow: 0 1px 0 rgba(255, 250, 220, 0.55);
+}
+
+.btn-result.flash-a { animation: flash-a-anim 0.6s ease; }
+.btn-result.flash-b { animation: flash-b-anim 0.6s ease; }
+.btn-result.flash-draw { animation: flash-draw-anim 0.6s ease; }
+@keyframes flash-a-anim {
+  0% { filter: brightness(1.6); }
+  100% { filter: brightness(1); }
+}
+@keyframes flash-b-anim {
+  0% { filter: brightness(1.6); }
+  100% { filter: brightness(1); }
+}
+@keyframes flash-draw-anim {
+  0% { filter: brightness(1.5); }
+  100% { filter: brightness(1); }
+}
+
+.undo-btn {
+  display: block;
+  margin: 18px auto 0;
+  width: auto;
+  min-width: 220px;
+}
+
+/* ========================= CHRONICLE (ACCORDION) ========================= */
+.accordion-panel { padding: 0; }
+.accordion-summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  min-height: 62px;
+  padding: 22px 24px !important;
+}
+.accordion-summary::-webkit-details-marker { display: none; }
+.accordion-summary::marker { content: ""; }
+
+.accordion-title {
+  font-family: "Cinzel", serif;
+  font-weight: 900;
+  font-size: 15px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-red);
+  text-shadow: 1px 1px 0 rgba(255, 240, 200, 0.3);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.accordion-count {
+  font-family: "EB Garamond", serif;
+  font-style: italic;
+  color: var(--ink-dim);
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  text-transform: none;
+}
+.accordion-chevron {
+  color: var(--ink-red);
+  font-size: 16px;
+  transition: transform 0.25s ease;
+}
+details[open] .accordion-chevron { transform: rotate(180deg); }
+
+.accordion-body {
+  padding: 4px 24px 24px !important;
+  position: relative;
+}
+.accordion-body::before {
+  content: "";
+  display: block;
+  height: 1px;
+  margin: 0 0 16px;
+  background: linear-gradient(90deg, transparent, rgba(58, 30, 12, 0.5), transparent);
+}
+
+.history-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+  max-height: 60vh;
+  overflow-y: auto;
+}
+.history-item {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 14px;
+  align-items: center;
+  padding: 12px 6px;
+  background: transparent;
+  border: none;
+  border-bottom: 1px dashed rgba(58, 30, 12, 0.35);
+  font-family: "EB Garamond", serif;
+  font-size: 15px;
+  color: var(--ink);
+}
+.history-item:last-child { border-bottom: none; }
+
+.history-round {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 46px;
+  height: 46px;
+  position: relative;
+  isolation: isolate;
+  font-family: "Cinzel", serif;
+  font-weight: 900;
+  color: #f5e6d0;
+  line-height: 1;
+}
+.history-round::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 30% 30%, rgba(255, 130, 130, 0.35), transparent 40%),
+    radial-gradient(circle, var(--wax-bright), var(--wax) 60%, #3a0808 100%);
+  filter: url(#paper-edge-tiny);
+  z-index: -1;
+  box-shadow:
+    inset 0 2px 3px rgba(255, 200, 200, 0.3),
+    inset 0 -3px 5px rgba(0, 0, 0, 0.5),
+    0 2px 4px rgba(0, 0, 0, 0.45);
+}
+.history-round-label {
+  font-size: 7px;
+  letter-spacing: 0.18em;
+  opacity: 0.9;
+  margin-bottom: 1px;
+}
+.history-round-num {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+
+.history-body {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.history-time {
+  font-family: "Cinzel", serif;
+  font-weight: 700;
+  color: var(--ink-faded);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+}
+.history-result {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-family: "Cinzel Decorative", "Cinzel", serif;
+  font-weight: 700;
+  font-size: 14px;
+}
+.history-vs {
+  font-family: "Cinzel", serif;
+  color: var(--ink-dim);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+}
+.history-winner-a { color: var(--ink-red); text-shadow: 1px 1px 0 rgba(255, 240, 200, 0.3); }
+.history-winner-b { color: var(--ink-blue); text-shadow: 1px 1px 0 rgba(255, 240, 200, 0.3); }
+.history-draw { color: var(--ink-gold); text-shadow: 1px 1px 0 rgba(255, 240, 200, 0.3); }
+.history-loser { color: var(--ink-faded); text-decoration: line-through; }
+
+.empty {
+  color: var(--ink-dim);
+  padding: 26px 12px;
+  text-align: center;
+  font-family: "EB Garamond", serif;
+  font-style: italic;
+  font-size: 14px;
+}
+
+/* ========================= DUNGEON ========================= */
+.danger-separator {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 22px 4px 4px;
+}
+.danger-separator::before,
+.danger-separator::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--wax-bright), transparent);
+}
+.danger-separator span {
+  font-family: "Cinzel", serif;
+  font-weight: 900;
+  font-size: 10px;
+  letter-spacing: 0.28em;
+  color: var(--wax-bright);
+  text-shadow: 0 0 8px rgba(178, 34, 34, 0.5), 0 1px 0 rgba(0, 0, 0, 0.6);
+}
+
+.danger-actions { display: flex; justify-content: center; }
+
+.btn-reset {
+  background: transparent;
+  border: none;
+  color: #f5e0e0;
+  padding: 12px 22px;
+  font-family: "Cinzel", serif;
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  cursor: pointer;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.5);
+  transition: filter 0.15s, transform 0.08s;
+  min-height: 40px;
+  touch-action: manipulation;
+  position: relative;
+  isolation: isolate;
+}
+.btn-reset::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 30% 30%, rgba(255, 130, 130, 0.25), transparent 50%),
+    linear-gradient(180deg, var(--wax-bright), var(--wax) 60%, #3a0808);
+  filter: url(#paper-edge-tiny);
+  z-index: -1;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 180, 180, 0.3),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.5),
+    0 2px 6px rgba(0, 0, 0, 0.5);
+}
+.btn-reset:active { transform: translateY(1px); filter: brightness(0.9); }
+@media (hover: hover) { .btn-reset:hover { filter: brightness(1.1); } }
+
+/* ========================= FOOTER ========================= */
+.footer {
+  text-align: center;
+  padding: 18px 16px 6px;
+  color: var(--text-cream-dim);
+  font-family: "EB Garamond", serif;
+  font-style: italic;
+  font-size: 13px;
+}
+.dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 10px var(--gold);
+  margin-right: 6px;
+  vertical-align: middle;
+  animation: blink 2s ease-in-out infinite;
+}
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+/* ========================= DESKTOP ========================= */
+@media (min-width: 600px) {
+  .app-screen { padding: 32px 22px 60px; gap: 22px; }
+  .app-title { font-size: 28px; }
+  .app-title .accent { font-size: 30px; }
+  .app-shield { font-size: 28px; }
+  .panel-content { padding: 34px 32px; }
+  .accordion-summary { padding: 26px 32px !important; }
+  .accordion-body { padding: 6px 32px 30px !important; }
+  .arena-heading { font-size: 22px !important; }
+  .hero-name { font-size: 26px; }
+  .hero-wins { font-size: 68px; }
+  .arena-medallion { width: 94px; height: 94px; }
+  .medallion-swords { font-size: 38px; }
+  .btn-result { min-height: 100px; }
+  .btn-result-name { font-size: 22px; }
+  .setup-card-content { padding: 48px 40px; }
+  .brand-line { font-size: 58px; }
+  .brand-line.accent { font-size: 80px; }
+  .victor-name { font-size: 28px; }
+  .champion-300-name { font-size: 34px; }
+  .round-num { font-size: 28px; }
+  .race-track { height: 24px; }
+}
+
+@media (max-width: 360px) {
+  .hero-wins { font-size: 42px; }
+  .hero-name { font-size: 16px; }
+  .arena-medallion { width: 64px; height: 64px; }
+  .medallion-swords { font-size: 26px; }
+  .hero-side { padding: 22px 4px 12px; }
+  .brand-line { font-size: 38px; }
+  .brand-line.accent { font-size: 52px; }
+  .victor-name { font-size: 18px; }
+  .victor-title { font-size: 9px; letter-spacing: 0.18em; }
+  .champion-300-name { font-size: 20px; }
+  .champion-300-title { font-size: 10px; letter-spacing: 0.22em; }
+  .race-row { grid-template-columns: 24px 1fr; gap: 8px; }
+  .race-flag { font-size: 18px; }
+}

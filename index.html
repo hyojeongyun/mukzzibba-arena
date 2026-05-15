@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#3a2818" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>묵찌빠 ARENA · FIRST TO 300</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://www.transparenttextures.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Cinzel+Decorative:wght@700;900&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- SVG filters for organic torn-paper edges -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="paper-edge" x="-10%" y="-10%" width="120%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.014" numOctaves="3" seed="2" result="t"/>
+        <feDisplacementMap in="SourceGraphic" in2="t" scale="16"/>
+      </filter>
+      <filter id="paper-edge-small" x="-10%" y="-10%" width="120%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="2" seed="7" result="t"/>
+        <feDisplacementMap in="SourceGraphic" in2="t" scale="8"/>
+      </filter>
+      <filter id="paper-edge-tiny" x="-10%" y="-10%" width="120%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="11" result="t"/>
+        <feDisplacementMap in="SourceGraphic" in2="t" scale="4"/>
+      </filter>
+    </defs>
+  </svg>
+
+  <div class="torchlight" aria-hidden="true"></div>
+  <div class="stone-wall" aria-hidden="true"></div>
+
+  <!-- SETUP SCREEN -->
+  <section id="setup-screen" class="setup-screen">
+    <div class="setup-card">
+      <div class="setup-card-bg" aria-hidden="true"></div>
+      <div class="setup-card-content">
+        <div class="ribbon">⚔ ΜΟΛΩΝ ΛΑΒΕ ⚔</div>
+        <div class="setup-brand">
+          <div class="brand-line">묵찌빠</div>
+          <div class="brand-line accent">ARENA</div>
+          <div class="brand-tag">— FIRST TO 300 —</div>
+        </div>
+        <div class="ribbon">⚔ ΣΠΑΡΤΑ · 스파르타 ⚔</div>
+        <p class="setup-sub">
+          두 전사가 입장한다.<br/>
+          <strong>300승</strong>에 먼저 도달한 자만이<br/>
+          <em>ΒΑΣΙΛΕΥΣ — 300의 왕</em>이 된다.
+        </p>
+        <form id="setup-form" class="setup-form" autocomplete="off">
+          <div class="setup-field">
+            <span class="setup-label">⚔ Λ ΡΟΥΣΣΑΤΑ · 전사 I</span>
+            <input type="text" id="setup-p1" placeholder="이름 입력" maxlength="20" required />
+          </div>
+          <div class="setup-vs">· VS ·</div>
+          <div class="setup-field">
+            <span class="setup-label">⚔ Λ ΒΕΝΕΤΑ · 전사 II</span>
+            <input type="text" id="setup-p2" placeholder="이름 입력" maxlength="20" required />
+          </div>
+          <button type="submit" class="btn-enter setup-start">⚔  THIS IS SPARTA  ⚔</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN APP -->
+  <main id="app-screen" class="app-screen" hidden>
+    <header class="app-header">
+      <div class="app-title">
+        <span class="app-shield">Λ</span>
+        <span>묵찌빠 <span class="accent">ARENA</span></span>
+        <span class="app-shield">Λ</span>
+      </div>
+      <button id="rename-btn" class="ghost-btn" type="button">✎ 전사 변경</button>
+    </header>
+
+    <!-- SCOREBOARD -->
+    <section class="panel scoreboard-panel">
+      <div class="panel-bg" aria-hidden="true"></div>
+      <div class="panel-content">
+        <div class="scoreboard-header">
+          <h2 class="arena-heading">
+            ⚔ ΑΓΩΝ · 전적 비문 ⚔
+          </h2>
+          <div class="round-badge">
+            <span class="round-label">ROUND</span>
+            <span class="round-num" id="round-num">I</span>
+          </div>
+        </div>
+
+        <div class="vs-hero">
+          <div class="hero-side hero-a">
+            <div class="hero-crown" id="crown-a">🦁</div>
+            <div class="hero-label"><span class="lambda">Λ</span> ΡΟΥΣΣΑΤΑ</div>
+            <div class="hero-name" id="hero-name-a">—</div>
+            <div class="hero-wins" id="hero-wins-a">0</div>
+            <div class="hero-wins-label">VICTORIES</div>
+            <div class="hero-rate" id="hero-rate-a">—</div>
+          </div>
+          <div class="hero-center">
+            <div class="arena-medallion">
+              <span class="medallion-swords">⚔</span>
+            </div>
+          </div>
+          <div class="hero-side hero-b">
+            <div class="hero-crown" id="crown-b">🦁</div>
+            <div class="hero-label"><span class="lambda">Λ</span> ΒΕΝΕΤΑ</div>
+            <div class="hero-name" id="hero-name-b">—</div>
+            <div class="hero-wins" id="hero-wins-b">0</div>
+            <div class="hero-wins-label">VICTORIES</div>
+            <div class="hero-rate" id="hero-rate-b">—</div>
+          </div>
+        </div>
+
+        <!-- Current leader (pre-300) -->
+        <div class="victor-banner" id="champion-belt" hidden>
+          <span class="laurel">🦁</span>
+          <div class="victor-text-group">
+            <span class="victor-title">현 우세 · VICTOR</span>
+            <span class="victor-name" id="champion-name">—</span>
+          </div>
+          <span class="laurel">🦁</span>
+        </div>
+
+        <!-- Crowned at 300 -->
+        <div class="champion-300" id="champion-300" hidden>
+          <div class="champion-300-aura" aria-hidden="true"></div>
+          <span class="champion-300-laurel">👑</span>
+          <div class="champion-300-text">
+            <span class="champion-300-title">ΒΑΣΙΛΕΥΣ · 300의 왕</span>
+            <span class="champion-300-name" id="champion-300-name">—</span>
+            <span class="champion-300-sub">⚔ FIRST TO 300 ⚔</span>
+          </div>
+          <span class="champion-300-laurel">👑</span>
+        </div>
+
+        <div class="hero-meta">
+          <span class="meta-chip">무 <strong id="hero-draws">0</strong></span>
+          <span class="meta-chip">총 <strong id="hero-total">0</strong>전</span>
+        </div>
+
+        <!-- RACE TO 300 -->
+        <div class="race-section">
+          <div class="race-title">⚔ 300의 길 — FIRST TO 300 ⚔</div>
+          <div class="race-rows">
+            <div class="race-row race-row-a">
+              <span class="race-flag">Λ</span>
+              <div class="race-track">
+                <div class="race-fill" id="race-fill-a"></div>
+                <span class="race-num" id="race-num-a">0 / 300</span>
+              </div>
+            </div>
+            <div class="race-row race-row-b">
+              <span class="race-flag">Λ</span>
+              <div class="race-track">
+                <div class="race-fill" id="race-fill-b"></div>
+                <span class="race-num" id="race-num-b">0 / 300</span>
+              </div>
+            </div>
+          </div>
+          <div class="race-goal">▲ 300이 서면 전쟁은 끝난다 ▲</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMBAT PANEL -->
+    <section class="panel fight-panel">
+      <div class="panel-bg" aria-hidden="true"></div>
+      <div class="panel-content">
+        <div class="fight-header">
+          <h2 class="arena-heading fight-heading">
+            ⚔ COMBAT · 결투
+          </h2>
+          <span class="next-round">다음 라운드 ▸ <span id="next-round-num">I</span></span>
+        </div>
+        <div class="result-row">
+          <button class="btn-result btn-result-a" type="button" data-result="A">
+            <span class="btn-result-name" id="btn-a-name">I</span>
+            <span class="btn-result-sub">▲ ΝΙΚΗ</span>
+          </button>
+          <button class="btn-result btn-result-draw" type="button" data-result="DRAW">
+            <span class="btn-result-name">무</span>
+            <span class="btn-result-sub">DRAW</span>
+          </button>
+          <button class="btn-result btn-result-b" type="button" data-result="B">
+            <span class="btn-result-name" id="btn-b-name">II</span>
+            <span class="btn-result-sub">▲ ΝΙΚΗ</span>
+          </button>
+        </div>
+        <button id="undo-btn" class="ghost-btn undo-btn" type="button" hidden>↶ 마지막 결투 취소</button>
+      </div>
+    </section>
+
+    <!-- CHRONICLE -->
+    <details class="panel accordion-panel" id="history-accordion">
+      <div class="panel-bg" aria-hidden="true"></div>
+      <summary class="accordion-summary">
+        <div class="accordion-title">
+          <span>CHRONICLE · 전투 기록</span>
+          <span class="accordion-count" id="history-count">(0)</span>
+        </div>
+        <span class="accordion-chevron">▾</span>
+      </summary>
+      <div class="accordion-body">
+        <ul id="history-list" class="history-list"></ul>
+      </div>
+    </details>
+
+    <!-- DUNGEON -->
+    <div class="danger-separator">
+      <span>☠ DUNGEON · 위험 ☠</span>
+    </div>
+    <div class="danger-actions">
+      <button id="reset-btn" class="btn-reset" type="button">아레나 폐쇄 · 전부 소거</button>
+    </div>
+
+    <footer class="footer">
+      <span class="dot"></span> 이 비문은 그대의 브라우저에만 새겨진다
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
